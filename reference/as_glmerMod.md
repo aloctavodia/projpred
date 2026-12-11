@@ -12,7 +12,7 @@ objective of [`lme4::glmer()`](https://rdrr.io/pkg/lme4/man/glmer.html)
 ## Usage
 
 ``` r
-as_glmerMod(object, data, weights = NULL)
+as_glmerMod(object, data, weights = NULL, offset = NULL)
 ```
 
 ## Arguments
@@ -40,6 +40,15 @@ as_glmerMod(object, data, weights = NULL)
   A numeric vector of the observation weights that `object` was fitted
   with, or `NULL` for weights of 1. Rows of `data` with weight 0 are
   removed, as projpred does before it fits a multilevel submodel.
+
+- offset:
+
+  A numeric vector of the offsets that `object` was fitted with (element
+  `offset` of the reference model object, see
+  [refmodel-init-get](https://mc-stan.org/projpred/reference/refmodel-init-get.md)),
+  or `NULL` for offsets of 0. For a reference model with offsets,
+  projpred fits the submodels with the offsets, and the response is the
+  vector of the reference model's predicted means with offsets.
 
 ## Value
 
@@ -106,14 +115,14 @@ fit_lme4 <- as_glmerMod(fit_sub, data = dat_sub, weights = refm$wobs)
 lme4::ranef(fit_lme4)
 #> $g
 #>   (Intercept)
-#> 1  0.20921382
-#> 2  0.67702021
-#> 3  0.08850761
-#> 4 -0.02651275
-#> 5  0.45002772
-#> 6 -0.49389935
-#> 7 -0.26729176
-#> 8 -0.59042784
+#> 1  0.20921409
+#> 2  0.67702100
+#> 3  0.08850760
+#> 4 -0.02651395
+#> 5  0.45002832
+#> 6 -0.49389980
+#> 7 -0.26729198
+#> 8 -0.59042757
 #> 
 #> with conditional variances for “g” 
 ```
