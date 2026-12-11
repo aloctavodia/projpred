@@ -82,7 +82,6 @@ submodels of specific sizes.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">project</span><span class="op">(</span></span>
 <span>  <span class="va">object</span>,</span>
 <span>  nterms <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  solution_terms <span class="op">=</span> <span class="va">predictor_terms</span>,</span>
 <span>  predictor_terms <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  refit_prj <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  ndraws <span class="op">=</span> <span class="fl">400</span>,</span>
@@ -106,7 +105,8 @@ particular, objects of class <code>refmodel</code>).</p></dd>
 <dd><p>Only relevant if <code>object</code> is of class <code>vsel</code> (returned by
 <code><a href="varsel.html">varsel()</a></code> or <code><a href="cv_varsel.html">cv_varsel()</a></code>). Ignored if <code>!is.null(predictor_terms)</code>.
 Number of terms for the submodel (the corresponding combination of
-predictor terms is taken from <code>object</code>). If a numeric vector, then the
+predictor terms is taken from <code>object</code>): a non-negative whole number, at
+most the length of the predictor ranking. If a numeric vector, then the
 projection is performed for each element of this vector. If <code>NULL</code> (and
 <code>is.null(predictor_terms)</code>), then the value suggested by <code><a href="suggest_size.html">suggest_size()</a></code>
 is taken (with default arguments for <code><a href="suggest_size.html">suggest_size()</a></code>, implying that this
@@ -114,19 +114,15 @@ suggested size is based on the ELPD). Note that <code>nterms</code> does not cou
 intercept, so use <code>nterms = 0</code> for the intercept-only model.</p></dd>
 
 
-<dt id="arg-solution-terms">solution_terms<a class="anchor" aria-label="anchor" href="#arg-solution-terms"></a></dt>
-<dd><p>Deprecated. Please use argument <code>predictor_terms</code>
-instead.</p></dd>
-
-
 <dt id="arg-predictor-terms">predictor_terms<a class="anchor" aria-label="anchor" href="#arg-predictor-terms"></a></dt>
 <dd><p>If not <code>NULL</code>, then this needs to be a character
 vector of predictor terms for the submodel onto which the projection will
 be performed. Argument <code>nterms</code> is ignored in that case. For an <code>object</code>
 which is not of class <code>vsel</code>, <code>predictor_terms</code> must not be <code>NULL</code>. If a
-submodel has a linear term and a smooth term of the same variable (for
-example, <code>x</code> and <code>s(x)</code>), the projection drops the linear term and gives a
-message. The coefficient of this linear term is not identifiable.</p></dd>
+submodel has a linear term and a smooth term or a <code>mo()</code> term of the same
+variable (for example, <code>x</code> and <code>s(x)</code>, or <code>x</code> and <code>mo(x)</code>), the projection
+drops the linear term and gives a message. The coefficient of this linear
+term is not identifiable.</p></dd>
 
 
 <dt id="arg-refit-prj">refit_prj<a class="anchor" aria-label="anchor" href="#arg-refit-prj"></a></dt>
@@ -177,7 +173,8 @@ value or a single numeric value work as well.</p></dd>
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Arguments passed to <code><a href="refmodel-init-get.html">get_refmodel()</a></code> (if <code><a href="refmodel-init-get.html">get_refmodel()</a></code> is
 actually used; see argument <code>object</code>) as well as to the divergence
-minimizer (if <code>refit_prj</code> is <code>TRUE</code>).</p></dd>
+minimizer (if <code>refit_prj</code> is <code>TRUE</code>). A name close to an argument of
+<code>project()</code> (a misspelled argument) gives a warning.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -185,7 +182,15 @@ minimizer (if <code>refit_prj</code> is <code>TRUE</code>).</p></dd>
     <p>If the projection is performed onto a single submodel (i.e.,
 <code>length(nterms) == 1 || !is.null(predictor_terms)</code>), an object of class
 <code>projection</code> which is a <code>list</code> containing the following elements:</p><dl><dt><code>dis</code></dt>
-<dd><p>Projected draws for the dispersion parameter.</p></dd>
+<dd><p>Projected draws for the dispersion parameter (for the
+reference model draws of section "Details": the dispersion draws of the
+reference model).</p></dd>
+
+<dt><code>lost_sd</code></dt>
+<dd><p>For the latent projection, the SD of the lost signal
+for each projected draw (see argument <code>latent_lost</code> of
+<code><a href="extend_family.html">extend_family()</a></code>). Zeros for the reference model draws of section
+"Details", for <code>latent_lost = "none"</code>, and for other projections.</p></dd>
 
 <dt><code>ce</code></dt>
 <dd><p>The cross-entropy part of the Kullback-Leibler (KL)
@@ -208,7 +213,9 @@ projected draw). This is the same as the return value of the
 <code>div_minimizer</code> function (see <code><a href="refmodel-init-get.html">init_refmodel()</a></code>), except if <code>project()</code>
 was used with an <code>object</code> of class <code>vsel</code> based on an L1 search as well
 as with <code>refit_prj = FALSE</code>, in which case this is the output from an
-internal <em>L1-penalized</em> divergence minimizer.</p></dd>
+internal <em>L1-penalized</em> divergence minimizer. For the reference model
+draws of section "Details", this is an object of class
+<code>projpred_ref_draws</code> with the indices of these draws.</p></dd>
 
 <dt><code>cl_ref</code></dt>
 <dd><p>A numeric vector of length equal to the number of
@@ -254,6 +261,13 @@ coarse clustering or thinning of the reference model's posterior draws (by
 default, <code><a href="varsel.html">varsel()</a></code> and <code><a href="cv_varsel.html">cv_varsel()</a></code> use <code>nclusters = 20</code>). Consequently,
 <code>project()</code> with <code>refit_prj = FALSE</code> then inherits this coarse clustering
 or thinning.</p>
+<p>If <code>object</code> is of class <code>vsel</code> and its results for the submodel with all
+search terms are those of the reference model (see section "Submodel with
+all terms of the reference model" in <a href="projpred-package.html">projpred-package</a>), <code>project()</code>
+returns <code>ndraws</code> thinned draws of the reference model for this submodel
+size, not a projection, and gives a warning. With <code>nclusters</code>, the number
+of these thinned draws is <code>nclusters</code>. <code>refit_prj</code> has no effect for this
+size. To project onto this submodel, use argument <code>predictor_terms</code>.</p>
     </div>
 
     <div class="section level2">

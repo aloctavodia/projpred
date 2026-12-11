@@ -447,19 +447,19 @@ print(smmry, digits = 2)
 
     Submodel performance evaluation summary with `deltas = TRUE` and `cumulate = FALSE`:
      size ranking_fulldata cv_proportions_diag   mlpd mlpd.lower mlpd.upper
-        0      (Intercept)                  NA -1.049    -1.1285     -0.969
-        1               X1                0.93 -0.920    -1.0069     -0.833
-        2              X14                0.93 -0.626    -0.7020     -0.549
-        3              X20                0.98 -0.534    -0.6026     -0.466
-        4               X5                0.96 -0.399    -0.4684     -0.330
-        5               X3                0.97 -0.188    -0.2485     -0.128
-        6               X6                1.00 -0.054    -0.0977     -0.010
-        7               X8                1.00  0.029     0.0043      0.053
-        8              X11                1.00  0.047     0.0352      0.059
-        9              X10                0.35  0.031     0.0200      0.041
-       10              X15                0.30  0.021     0.0114      0.032
-       11               X7                0.25  0.016     0.0072      0.024
-       12               X4                0.18  0.014     0.0078      0.020
+        0      (Intercept)                  NA -1.053    -1.1326    -0.9739
+        1               X1                0.91 -0.906    -0.9905    -0.8217
+        2              X14                0.91 -0.629    -0.7057    -0.5531
+        3              X20                0.99 -0.517    -0.5835    -0.4508
+        4               X5                0.98 -0.389    -0.4581    -0.3191
+        5               X3                0.99 -0.189    -0.2499    -0.1291
+        6               X6                1.00 -0.053    -0.0971    -0.0096
+        7               X8                1.00  0.029     0.0054     0.0528
+        8              X11                1.00  0.047     0.0356     0.0587
+        9              X10                0.47  0.032     0.0219     0.0427
+       10               X7                0.20  0.026     0.0157     0.0355
+       11              X15                0.24  0.025     0.0155     0.0345
+       12               X4                0.15  0.022     0.0135     0.0303
 
     Reference model performance evaluation summary with `deltas = TRUE`:
           mlpd mlpd.lower mlpd.upper 
@@ -484,9 +484,9 @@ str(perf)
     List of 2
      $ submodels      :'data.frame':    13 obs. of  4 variables:
       ..$ size      : num [1:13] 0 1 2 3 4 5 6 7 8 9 ...
-      ..$ mlpd      : num [1:13] -1.049 -0.92 -0.626 -0.534 -0.399 ...
-      ..$ mlpd.lower: num [1:13] -1.129 -1.007 -0.702 -0.603 -0.468 ...
-      ..$ mlpd.upper: num [1:13] -0.969 -0.833 -0.549 -0.466 -0.33 ...
+      ..$ mlpd      : num [1:13] -1.053 -0.906 -0.629 -0.517 -0.389 ...
+      ..$ mlpd.lower: num [1:13] -1.133 -0.991 -0.706 -0.583 -0.458 ...
+      ..$ mlpd.upper: num [1:13] -0.974 -0.822 -0.553 -0.451 -0.319 ...
      $ reference_model: Named num [1:3] 0 0 0
       ..- attr(*, "names")= chr [1:3] "mlpd" "mlpd.lower" "mlpd.upper"
      - attr(*, "class")= chr "performances"
@@ -535,19 +535,19 @@ we use
 ```
 
         predictor
-    size   X1  X14  X20   X5   X3 X6 X8 X11  X10  X15   X7   X4
-      1  0.93 0.07 0.00 0.00 0.00  0  0   0 0.00 0.00 0.00 0.00
-      2  0.07 0.93 0.00 0.00 0.00  0  0   0 0.00 0.00 0.00 0.00
-      3  0.00 0.00 0.98 0.01 0.01  0  0   0 0.00 0.00 0.00 0.00
-      4  0.00 0.00 0.02 0.96 0.02  0  0   0 0.00 0.00 0.00 0.00
-      5  0.00 0.00 0.00 0.03 0.97  0  0   0 0.00 0.00 0.00 0.00
+    size   X1  X14  X20   X5   X3 X6 X8 X11  X10   X7  X15   X4
+      1  0.91 0.09 0.00 0.00 0.00  0  0   0 0.00 0.00 0.00 0.00
+      2  0.09 0.91 0.00 0.00 0.00  0  0   0 0.00 0.00 0.00 0.00
+      3  0.00 0.00 0.99 0.01 0.00  0  0   0 0.00 0.00 0.00 0.00
+      4  0.00 0.00 0.01 0.98 0.01  0  0   0 0.00 0.00 0.00 0.00
+      5  0.00 0.00 0.00 0.01 0.99  0  0   0 0.00 0.00 0.00 0.00
       6  0.00 0.00 0.00 0.00 0.00  1  0   0 0.00 0.00 0.00 0.00
       7  0.00 0.00 0.00 0.00 0.00  0  1   0 0.00 0.00 0.00 0.00
       8  0.00 0.00 0.00 0.00 0.00  0  0   1 0.00 0.00 0.00 0.00
-      9  0.00 0.00 0.00 0.00 0.00  0  0   0 0.35 0.08 0.34 0.07
-      10 0.00 0.00 0.00 0.00 0.00  0  0   0 0.26 0.30 0.20 0.05
-      11 0.00 0.00 0.00 0.00 0.00  0  0   0 0.23 0.18 0.25 0.07
-      12 0.00 0.00 0.00 0.00 0.00  0  0   0 0.11 0.19 0.14 0.18
+      9  0.00 0.00 0.00 0.00 0.00  0  0   0 0.47 0.23 0.20 0.04
+      10 0.00 0.00 0.00 0.00 0.00  0  0   0 0.28 0.20 0.29 0.07
+      11 0.00 0.00 0.00 0.00 0.00  0  0   0 0.17 0.24 0.24 0.08
+      12 0.00 0.00 0.00 0.00 0.00  0  0   0 0.08 0.15 0.16 0.15
     attr(,"class")
     [1] "cv_proportions"
 
@@ -577,7 +577,7 @@ output:
 rk[["fulldata"]]
 ```
 
-     [1] "X1"  "X14" "X20" "X5"  "X3"  "X6"  "X8"  "X11" "X10" "X15" "X7"  "X4" 
+     [1] "X1"  "X14" "X20" "X5"  "X3"  "X6"  "X8"  "X11" "X10" "X7"  "X15" "X4" 
 
 This is the same as column `ranking_fulldata` in the
 [`summary.vsel()`](https://mc-stan.org/projpred/dev/reference/summary.vsel.md)
@@ -726,16 +726,16 @@ prj_smmry <- as.data.frame(prj_smmry)
 print(prj_smmry, digits = 1)
 ```
 
-         variable median  mad 2.5% 97.5%
-    1 (Intercept)   0.08 0.10 -0.1   0.3
-    2          X1   1.44 0.09  1.2   1.6
-    3         X14  -1.11 0.09 -1.3  -0.9
-    4         X20  -1.09 0.10 -1.3  -0.9
-    5          X5  -0.90 0.10 -1.1  -0.7
-    6          X3   0.76 0.10  0.6   1.0
-    7          X6   0.55 0.09  0.4   0.7
-    8          X8   0.39 0.10  0.2   0.6
-    9       sigma   1.02 0.08  0.9   1.2
+         variable median  mad  2.5% 97.5%
+    1 (Intercept)   0.08 0.09 -0.09   0.3
+    2          X1   1.44 0.11  1.24   1.6
+    3         X14  -1.11 0.09 -1.28  -0.9
+    4         X20  -1.08 0.11 -1.28  -0.9
+    5          X5  -0.90 0.11 -1.10  -0.7
+    6          X3   0.75 0.09  0.54   0.9
+    7          X6   0.54 0.09  0.36   0.7
+    8          X8   0.40 0.09  0.18   0.6
+    9       sigma   1.01 0.07  0.87   1.2
 
 A visualization of the projected posterior can be achieved with the
 [**bayesplot**](https://mc-stan.org/bayesplot/) package, for example
@@ -826,9 +826,9 @@ cbind(dat_gauss_new, linpred = as.vector(prj_linpred[["pred"]]))
 ```
 
       X1 X14 X20 X5 X3 X6 X8    linpred
-    1 -1  -1  -1 -1 -1 -1 -1 0.05693269
-    2  0   0   0  0  0  0  0 0.07767737
-    3  1   1   1  1  1  1  1 0.09842204
+    1 -1  -1  -1 -1 -1 -1 -1 0.05972975
+    2  0   0   0  0  0  0  0 0.08533123
+    3  1   1   1  1  1  1  1 0.11093271
 
 If `dat_gauss_new` also contained response values (i.e., `y` values in
 this example), then
@@ -884,7 +884,16 @@ Apart from the [`gaussian()`](https://rdrr.io/r/stats/family.html)
 response family used in this vignette, **projpred**’s traditional
 projection also supports the
 [`binomial()`](https://rdrr.io/r/stats/family.html)[^13] and the
-[`poisson()`](https://rdrr.io/r/stats/family.html) family.
+[`poisson()`](https://rdrr.io/r/stats/family.html) family. It also
+supports the negative binomial family
+([`rstanarm::neg_binomial_2()`](https://mc-stan.org/rstanarm/reference/neg_binomial_2.html),
+[`brms::negbinomial()`](https://paulbuerkner.com/brms/reference/brmsfamily.html)
+and
+[`MASS::negative.binomial()`](https://rdrr.io/pkg/MASS/man/negative.binomial.html))
+for submodels without group-level or additive terms. The projection
+includes the shape parameter. For a **brms** reference model, pass the
+draws of the shape parameter as argument `dis` of
+[`brms::get_refmodel.brmsfit()`](https://paulbuerkner.com/brms/reference/get_refmodel.brmsfit.html).
 
 The families currently supported by **projpred**’s augmented-data
 projection ([Weber et al. 2025](#ref-weber_projection_2025)) are
@@ -946,7 +955,9 @@ vignette](https://mc-stan.org/projpred/articles/latent.html). For
 example, section [“Example: Negative binomial
 distribution”](https://mc-stan.org/projpred/articles/latent.html#negbinex)
 of that vignette illustrates the use of the latent projection for a
-negative binomial model, section [“Example: Weibull distribution with
+negative binomial model, section [“Example: Student-t
+distribution”](https://mc-stan.org/projpred/articles/latent.html#studentex)
+for a Student-\\t\\ model, section [“Example: Weibull distribution with
 right-censored
 observations”](https://mc-stan.org/projpred/articles/latent.html#weibullcensex)
 for a Weibull model with right-censored observations, and section
@@ -960,7 +971,7 @@ feature is currently not supported for the latent projection.
 
 On the side of the predictors, **projpred** not only supports linear
 main effects as shown in this vignette, but also interactions,
-multilevel[^20], and—as an experimental feature—additive[^21] terms.
+multilevel[^20], and additive[^21] terms.
 
 Transferring this vignette to such more complex problems is
 straightforward (also because this vignette employs a “typical”

@@ -59,8 +59,17 @@
 - [`force_search_terms()`](https://mc-stan.org/projpred/dev/reference/force_search_terms.md)
   : Force search terms
 
+- [`formula(`*`<projection>`*`)`](https://mc-stan.org/projpred/dev/reference/formula.projection.md)
+  [`formula(`*`<vsel>`*`)`](https://mc-stan.org/projpred/dev/reference/formula.projection.md)
+  : Formula of a submodel
+
 - [`mesquite`](https://mc-stan.org/projpred/dev/reference/mesquite.md) :
   Mesquite data set
+
+- [`mo_effects()`](https://mc-stan.org/projpred/dev/reference/mo_effects.md)
+  :
+
+  Monotonic effects of `mo()` terms in the parametrization of brms
 
 - [`performances()`](https://mc-stan.org/projpred/dev/reference/performances.md)
   : Predictive performance results
@@ -134,12 +143,14 @@
   Create `cvfits` from `cvfun`
 
 - [`solution_terms()`](https://mc-stan.org/projpred/dev/reference/solution_terms.md)
+  [`solution_terms.vsel()`](https://mc-stan.org/projpred/dev/reference/solution_terms.md)
+  [`solution_terms.projection()`](https://mc-stan.org/projpred/dev/reference/solution_terms.md)
   :
 
-  Retrieve the full-data solution path from a
-  [`varsel()`](https://mc-stan.org/projpred/dev/reference/varsel.md) or
+  Defunct: predictor terms of a
+  [`varsel()`](https://mc-stan.org/projpred/dev/reference/varsel.md),
   [`cv_varsel()`](https://mc-stan.org/projpred/dev/reference/cv_varsel.md)
-  run or the predictor combination from a
+  or
   [`project()`](https://mc-stan.org/projpred/dev/reference/project.md)
   run
 
